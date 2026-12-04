@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="NEPOWATCHES - Quality watches, bracelets, bangles and chains in Uganda.
+    We are located in masaka Muto complex room 39 opposite tropical bank on unifi building.">
+
+    <title>NEPOWATCHES</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">
+        <small>NEPOWATCHES</small>
+    </div>
+
+    <nav id="mainNav">
+        <a href="#home">Home</a>
+        <a href="#products">Products</a>
+        <a href="#about">About Us</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <button type="button" class="cart" id="cartButton">
+        Shopping Bag (<span id="cart-count">0</span>)
+    </button>
+</header>
+
+<!-- HOME SECTION -->
+<section class="hero" id="home">
+
+    <div class="hero-text">
+        <h1>NEPO WATCHES</h1>
+
+        <h2>TIMELESS STYLE.<br>LUXURY DESIGN.</h2>
+
+        <p>
+            Discover our elegant collection of watches, bangles,
+            braceletes, and chains. We bring you quality,
+            beauty and style at affordable prices.
+            We are located in masaka Muto complex room 39 opposite tropical bank on unifi building.
+        </p>
+
+        <a href="#products" class="btn">Explore Products</a>
+    </div>
+
+    <div class="hero-image">
+       <img src="pics/IMG-20260501-WA0001.jpg"
+     alt="Luxury wristwatch">
+    </div>
+
+</section>
+
+<!-- PRODUCTS SECTION -->
+<section class="products section" id="products">
+
+    <h2>Our Products</h2>
+
+    <p class="subtitle">
+        Explore our collection of stylish accessories.
+    </p>
+
+    <div class="filters" id="categoryFilters">
+
+        <button class="filter-btn selected" data-category="All">
+            All Products
+        </button>
+
+        <button class="filter-btn" data-category="Watches">
+            Watches
+        </button>
+
+        <button class="filter-btn" data-category="Braceletes">
+            Braceletes
+        </button>
+
+        <button class="filter-btn" data-category="Bangles">
+            Bangles
+        </button>
+
+        <button class="filter-btn" data-category="Chains">
+            Chains
+        </button>
+    </div>
+
+    <input
+        type="search"
+        id="searchInput"
+        class="search"
+        placeholder="Search for a product...">
+
+    <div id="productGrid" class="product-grid"></div>
+
+    <p id="emptyState" class="hidden">
+        No products found.
+    </p>
+
+</section>
+
+<!-- ABOUT SECTION -->
+<section class="about section" id="about">
+
+    <div>
+        <p class="gold-text">ABOUT OUR BUSINESS</p>
+
+        <h2>Style Is In The Details.</h2>
+
+        <p>
+            NEPOWATCHES is a fashion accessories business
+            specialising in elegant watches,
+            bangles and chains.
+
+            Our mission is to make quality fashion accessories
+            accessible to everyone.
+
+            We are located in Masaka, at Muto Complex,
+            Room 39, opposite Tropical Bank on Unifi Building.
+        </p>
+
+        <a href="#products" class="btn">Shop Now</a>
+    </div>
+
+    <img
+       src="pics/file_00000000dc94720c99f5d8aa88378b3b.png"
+</section>
+
+<!-- OWNER LOGIN -->
+<section class="owner-login section" id="ownerLogin">
+
+    <h2>Owner Access</h2>
+
+    <p>Log in to manage your NEPOWATCHES business.</p>
+
+    <form id="loginForm">
+
+        <label>Username</label>
+        <input type="text" id="adminUsername" required>
+
+        <label>Password</label>
+        <input type="password" id="adminPassword" required>
+
+        <button type="submit" class="btn">
+            Owner Login
+        </button>
+
+        <p id="loginMessage"></p>
+
+    </form>
+
+</section>
+
+<!-- OWNER DASHBOARD -->
+<section id="dashboard" class="section dashboard hidden">
+
+    <div class="section-title">
+        <p class="gold-text">BUSINESS ANALYTICS</p>
+        <h2>NEPOWATCHES Owner Dashboard</h2>
+        <button type="button" id="logoutButton">
+            Logout
+        </button>
+    </div>
+
+    <div class="statistics">
+
+        <div class="stat-card">
+            <h3>Total Products</h3>
+            <strong id="totalProducts">0</strong>
+        </div>
+
+        <div class="stat-card">
+            <h3>Items in Stock</h3>
+            <strong id="stockTotal">0</strong>
+        </div>
+
+        <div class="stat-card">
+            <h3>Shopping Bag Items</h3>
+            <strong id="dashboardCart">0</strong>
+        </div>
+
+        <div class="stat-card">
+            <h3>Categories</h3>
+            <strong>4</strong>
+        </div>
+
+    </div>
+
+    <div class="charts">
+
+        <div class="chart-card">
+            <h3>Products by Category</h3>
+            <div id="categoryChart"></div>
+        </div>
+
+        <div class="chart-card">
+            <h3>Monthly Sample Orders</h3>
+            <div id="salesChart"></div>
+        </div>
+
+        <div class="chart-card">
+            <h3>Stock Distribution</h3>
+            <div id="stockChart"></div>
+        </div>
+
+    </div>
+<div class="admin-section">
+
+    <h2>Customer Orders and Sold Products</h2>
+
+    <div class="statistics">
+
+        <div class="stat-card">
+            <h3>Total Orders</h3>
+            <strong id="totalOrders">0</strong>
+        </div>
+
+        <div class="stat-card">
+            <h3>Pieces Ordered</h3>
+            <strong id="piecesOrdered">0</strong>
+        </div>
+
+        <div class="stat-card">
+            <h3>Total Sales</h3>
+            <strong id="totalSales">UGX 0</strong>
+        </div>
+
+    </div>
+
+    <h3>Pending Customer Orders</h3>
+
+<div id="ownerOrders">
+    <p>No pending orders.</p>
+</div>
+
+<hr>
+
+<h3>Completed Orders History</h3>
+
+<div id="completedOrders">
+    <p>No completed orders yet.</p>
+</div>
+
+</div>
+    <!-- PRODUCT MANAGEMENT -->
+    <div class="admin-section">
+
+        <h2>Manage Products</h2>
+
+        <form id="productForm">
+
+            <input type="hidden" id="productId">
+
+            <label>Product Name</label>
+            <input type="text" id="productName" required>
+
+            <label>Product Category</label>
+
+            <select id="productCategory" required>
+                <option value="Watches">Watches</option>
+                <option value="Bracelets">Braceletes</option>
+                <option value="Bangles">Bangles</option>
+                <option value="Chains">Chains</option>
+            </select>
+
+            <label>Price (UGX)</label>
+            <input type="number" id="productPrice" min="1" required>
+
+            <label>Stock Quantity</label>
+            <input type="number" id="productStock" min="0" required>
+
+            <label>Product Image URL or Relative Path</label>
+            <input type="text" id="productImage">
+
+            <button type="submit" id="saveProductBtn" class="btn">
+                Add Product
+            </button>
+
+            <button type="button" id="cancelEditBtn" class="hidden">
+                Cancel Edit
+            </button>
+
+            <p id="formMessage"></p>
+
+        </form>
+
+    </div>
+
+</section>
+
+<!-- CONTACT SECTION -->
+<section class="contact section" id="contact">
+
+    <div class="section-title">
+        <p class="gold-text">GET IN TOUCH</p>
+        <h2>Contact NEPOWATCHES</h2>
+    </div>
+
+    <p>Interested in our products? Contact us today.</p>
+
+    <p>Phone: 0745935143</p>
+    <p>Instagram: @Nepo-watches</p>
+    <p>TikTok: @Nepo-watches</p>
+
+    <a
+        href="https://wa.me/256745935143"
+        class="btn"
+        target="_blank"
+        rel="noopener">
+        Order on WhatsApp
+    </a>
+
+    <form id="contactForm">
+
+        <label>Your Name</label>
+        <input type="text" id="contactName" required>
+
+        <label>Email Address</label>
+        <input type="email" id="contactEmail" required>
+
+        <label>Your Message</label>
+        <textarea id="contactMessage" required></textarea>
+
+        <button type="submit" class="btn">
+            Send Message
+        </button>
+
+        <p id="contactFeedback"></p>
+
+    </form>
+
+</section>
+
+<footer>
+    <h2>NEPO<span>WATCHES</span></h2>
+    <p>Time. Style. You.</p>
+
+    <p>
+        &copy; <span id="year"></span>
+        NEPOWATCHES. All Rights Reserved.
+    </p>
+    <p>Website Developer: Ssempeera John</p>
+    <p>Registration Number: 2026-B221-11479</p>
+</footer>
+
+<!-- SHOPPING BAG DRAWER -->
+<div id="cartOverlay" class="overlay hidden"></div>
+
+<aside id="cartDrawer" class="cart-drawer">
+
+    <button type="button" id="closeCart" class="close-cart">
+        Close
+    </button>
+
+    <h2>My Shopping Bag</h2>
+
+    <div id="cartItems"></div>
+
+    <h3>
+        Total:
+        <span id="cartTotal">UGX 0</span>
+    </h3>
+<div class="customer-order-details">
+
+    <h3>Customer Details</h3>
+
+    <label for="orderCustomerName">
+        Your Full Name
+    </label>
+
+    <input
+        type="text"
+        id="orderCustomerName"
+        placeholder="Enter your full name"
+        required>
+
+    <label for="orderCustomerPhone">
+        Phone Number
+    </label>
+
+    <input
+        type="tel"
+        id="orderCustomerPhone"
+        placeholder="Example: 07XXXXXXXX"
+        required>
+<!-- AI-assisted code: OpenAI ChatGPT. -->
+<label for="orderFulfilment">How would you like to receive your order?</label>
+
+<select id="orderFulfilment" required>
+    <option value="">Choose how to receive your order</option>
+    <option value="Home Delivery">Home Delivery</option>
+    <option value="Shop Collection">Collect from Our Shop</option>
+</select>
+
+<div id="deliveryAddressBox" class="hidden">
+    <label for="orderDeliveryAddress">Delivery Address</label>
+    <textarea
+        id="orderDeliveryAddress"
+        placeholder="Enter your delivery location"></textarea>
+</div>
+</div>
+    <button type="button" id="checkoutButton" class="btn">
+        Place Order
+    </button>
+
+    <p id="checkoutFeedback"></p>
+
+</aside>
+
+<!-- IMAGE GALLERY -->
+<div id="lightbox" class="lightbox hidden">
+
+    <button type="button" id="lightboxClose" class="lightbox-close">
+        Close
+    </button>
+
+    <button type="button" id="imagePrev" class="image-arrow">
+        Previous
+    </button>
+
+    <div>
+        <img id="lightboxImage" src="" alt="Product image">
+        <p id="lightboxCaption"></p>
+        <p id="lightboxCount"></p>
+    </div>
+
+    <button type="button" id="imageNext" class="image-arrow">
+        Next
+    </button>
+
+</div>
+
+<div id="toast" class="toast"></div>
+
+</body>
+</html>
