@@ -1147,3 +1147,105 @@ textarea {
         grid-template-columns: 1fr;
     }
 }
+/* NEPOWATCHES STYLE FINDER */
+
+.style-finder {
+    padding: 55px 20px;
+    text-align: center;
+    background: #f7f3ed;
+    color: #222;
+}
+
+.style-finder-heading {
+    max-width: 650px;
+    margin: 0 auto 30px;
+}
+
+.style-finder-heading h2 {
+    font-size: 2rem;
+    margin: 10px 0;
+}
+
+.style-finder-heading p {
+    line-height: 1.7;
+}
+
+.style-finder-form {
+    max-width: 750px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    text-align: left;
+}
+
+.style-finder-form div {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.style-finder-form label {
+    font-weight: 600;
+}
+
+.style-finder-form select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    background: white;
+    font: inherit;
+}
+
+.style-finder-form button {
+    grid-column: 1 / -1;
+    width: 100%;
+}
+
+.style-finder-results {
+    max-width: 900px;
+    margin: 30px auto 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 18px;
+    text-align: left;
+}
+
+.style-result-card {
+    background: white;
+    border-radius: 10px;
+    padding: 15px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+}
+
+.style-result-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 7px;
+}
+
+.style-result-card h3 {
+    margin: 12px 0 5px;
+}
+
+.style-result-card p {
+    margin: 6px 0;
+}
+
+.style-finder-message {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 15px;
+}
+
+@media (max-width: 600px) {
+    .style-finder-form {
+        grid-template-columns: 1fr;
+    }
+
+    .style-finder-heading h2 {
+        font-size: 1.5rem;
+    }
+}

@@ -6,7 +6,7 @@ const STORE = {
   orders: "nepowatches_orders_v1"
 };
 
-const WHATSAPP_NUMBER = "0745935143";
+const WHATSAPP_NUMBER = "+256745935143";
 const OWNER_PASSWORD = "nepo2026";
 
 const DEFAULT_PRODUCTS = [
@@ -788,6 +788,140 @@ document.addEventListener("DOMContentLoaded", function() {
             pickupMessage.classList.add("hidden");
         }
 
+    });
+
+});
+/* NEPOWATCHES STYLE FINDER */
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const form = document.getElementById("styleFinderForm");
+    const results = document.getElementById("styleFinderResults");
+
+    if (!form || !results) return;
+
+    form.addEventListener("submit", function (event) {
+
+        event.preventDefault();
+
+        const occasion =
+            document.getElementById("styleOccasion").value;
+
+        const preference =
+            document.getElementById("stylePreference").value;
+
+        const budget =
+            document.getElementById("styleBudget").value;
+
+        const allProducts = getProducts();
+
+        let preferredCategories = [];
+
+        if (preference === "classic") {
+            preferredCategories = ["Watches", "Packages"];
+        }
+
+        if (preference === "bold") {
+            preferredCategories = [
+                "Chains", "Bracelets", "Bangles"
+            ];
+        }
+
+        if (preference === "simple") {
+            preferredCategories = ["Watches", "Bracelets"];
+        }
+
+        if (occasion === "gift") {
+            preferredCategories = [
+                ...new Set([...preferredCategories, "Packages"])
+            ];
+        }
+
+        if (occasion === "event") {
+            preferredCategories = [
+                ...new Set([
+                    ...preferredCategories,
+                    "Chains",
+                    "Bangles",
+                    "Bracelets"
+                ])
+            ];
+        }
+
+        if (occasion === "work") {
+            preferredCategories = [
+                ...new Set([
+                    ...preferredCategories,
+                    "Watches"
+                ])
+            ];
+        }
+
+        let suggestions = allProducts.filter(product => {
+
+            const categoryMatch =
+                preferredCategories.includes(product.category);
+
+            const price = Number(product.price);
+
+            let budgetMatch = true;
+
+            if (budget === "low") {
+                budgetMatch = price < 100000;
+            }
+
+            if (budget === "middle") {
+                budgetMatch = price >= 100000 && price <= 150000;
+            }
+
+            if (budget === "high") {
+                budgetMatch = price > 150000;
+            }
+
+            return categoryMatch && budgetMatch;
+        });
+
+        suggestions = suggestions.slice(0, 3);
+
+        if (!suggestions.length) {
+            results.innerHTML = `
+                <p class="style-finder-message">
+                    We could not find a matching product.
+                    Try another style or budget.
+                </p>
+            `;
+            return;
+        }
+
+        results.innerHTML = `
+            <h3 class="style-finder-message">
+                Your NEPOWATCHES style suggestions
+            </h3>
+
+            ${suggestions.map(product => `
+                <article class="style-result-card">
+
+                    <img
+                        src="${safeText(product.image)}"
+                        alt="${safeText(product.name)}"
+                    >
+
+                    <h3>${safeText(product.name)}</h3>
+
+                    <p>${safeText(product.category)}</p>
+
+                    <strong>${money(product.price)}</strong>
+
+                    <button
+                        class="btn add-to-bag"
+                        type="button"
+                        data-id="${Number(product.id)}">
+                        Add to Bag
+                    </button>
+
+                </article>
+            `).join("")}
+        `;
     });
 
 });
